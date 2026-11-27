@@ -816,7 +816,7 @@ async def subir_excel_customer_units_colombia(file: UploadFile):
     trm = float(data[0]["valor"])
     aux_mrr=0.0
     for i in range(0,customer_col.shape[0]):
-        aux_mrr=aux_mrr+customer_col.iloc[i,10]
+        aux_mrr=aux_mrr+customer_col.iloc[i,9]
     aux_mrr=aux_mrr/trm
     return {"TRM":trm,"MRR Col USD":aux_mrr}
 
@@ -825,5 +825,5 @@ async def subir_excel_customer_units_extranjeros(file: UploadFile):
     customer_foreign=pd.read_excel(file.file, engine='openpyxl')
     aux_mrr=0.0
     for i in range(0,customer_foreign.shape[0]):
-        aux_mrr=aux_mrr+customer_foreign.iloc[i,10]
+        aux_mrr=aux_mrr+customer_foreign.iloc[i,9]
     return {"MRR foreign USD":aux_mrr}
