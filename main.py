@@ -80,6 +80,14 @@ async def subir_Excel_epsilon(file: UploadFile):
     return StreamingResponse(buf, media_type="image/png")
     #return {"status": "regression created", "intercept": model.intercept_, "coefficient": model.coef_[0]}
 
+@app.get("/Obtener m y b de regresión lineal")
+def obtener_pendiente_e_intercepto():
+    if linear_r:
+        last_regression = linear_r[-1]
+        return {"intercepto": f"{last_regression['intercept']:.12f}", "pendiente": f"{last_regression['coefficient']:.12f}"}
+    else:
+        return {"message": "No regression data available."}
+
 @app.post("/Regresión polinomial")
 async def subir_Excel_epsilon(file: UploadFile):
     #Upload file and read it into a DataFrame
@@ -122,14 +130,6 @@ async def subir_Excel_epsilon(file: UploadFile):
     buf.seek(0) # Reset buffer pointer to the beginning
     plt.close() # Free up server memory
     return StreamingResponse(buf, media_type="image/png")
-
-@app.get("/Obtener m y b de regresión lineal")
-def obtener_pendiente_e_intercepto():
-    if linear_r:
-        last_regression = linear_r[-1]
-        return {"intercepto": f"{last_regression['intercept']:.12f}", "pendiente": f"{last_regression['coefficient']:.12f}"}
-    else:
-        return {"message": "No regression data available."}
 
 @app.get("/Obtener a, b, c de regresión polinomial")
 def obtener_pendiente_e_intercepto_polinomial():
@@ -778,7 +778,7 @@ def Digitar_hora_epoch(value:str):
     return {"Epoch: ":value,"Hora UTC: ":col_date}
 
 @app.post("/MRR LATAM")
-async def subir_excel_mrr_latam(file: UploadFile):
+async def subir_excel_mrr_latam_new_crm(file: UploadFile):
     ubd=pd.read_excel(file.file, engine='openpyxl')   
     tso_mobile_colombia=ubd[ubd['Dealer'].str.contains('TSO Mobile - Colombia')]
     tso_mobile_peru=ubd[ubd['Dealer'].str.contains('TSO Mobile Peru')]
@@ -800,11 +800,11 @@ async def subir_excel_mrr_latam(file: UploadFile):
     trm = float(data[0]["valor"])
     print(f"Current TRM: {trm} COP/USD")
 
-    cop_mrr=col['Monthly Fee'].sum()
+    cop_mrr=col['Monthly fee'].sum()
     #conversion=float(input("Enter TRM: "))
     cop_usd=cop_mrr/trm
-    mex_mrr=mex['Monthly Fee'].sum()
-    per_mrr=per['Monthly Fee'].sum()
+    mex_mrr=mex['Monthly fee'].sum()
+    per_mrr=per['Monthly fee'].sum()
     return {"TRM":trm,"MRR Col: ":cop_usd,"MRR Mex":mex_mrr,"MRR Per":per_mrr,"MRR LATAM USD":(cop_usd+mex_mrr+per_mrr)}
 
 @app.post("/MRR para clientes de Colombia")
