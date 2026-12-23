@@ -27,7 +27,7 @@ def Digitar_trama_con_iButton_para_calamp(value: str):
 
 @app.get("/Obtener iButton para TopFly")
 def Digitar_trama_con_iButton_para_topfly(value: str):
-    aux_device_tf=value[108:124]
+    aux_device_tf=value[84:100]
     return("id: ",aux_device_tf)
 
 @app.get("/Decodificar trama de combustible")
